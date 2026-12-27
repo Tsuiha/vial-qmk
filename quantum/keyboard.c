@@ -601,6 +601,17 @@ static bool matrix_task(void) {
         return false;
     }
 
+#ifdef MAG_HE_LOW_LATENCY
+    bool matrix_changed = matrix_scan();
+
+    matrix_scan_perf_task();
+
+    // Short-circuit the complete matrix processing if it is not necessary
+    if (!matrix_changed) {
+        generate_tick_event();
+        return matrix_changed;
+    }
+#else
     static matrix_row_t matrix_previous[MATRIX_ROWS];
 
     matrix_scan();
@@ -646,6 +657,7 @@ static bool matrix_task(void) {
 
         matrix_previous[row] = current_row;
     }
+#endif
 
     return matrix_changed;
 }
@@ -732,12 +744,23 @@ void quantum_task(void) {
 /** \brief Main task that is repeatedly called as fast as possible. */
 void keyboard_task(void) {
     __attribute__((unused)) bool activity_has_occurred = false;
+#ifdef MAG_HE_LOW_LATENCY
+    static uint32_t mag_he_last_quantum_task = 0;
+    static uint32_t mag_he_last_led_task     = 0;
+#endif
     if (matrix_task()) {
         last_matrix_activity_trigger();
         activity_has_occurred = true;
     }
 
+#ifdef MAG_HE_LOW_LATENCY
+    if (timer_elapsed32(mag_he_last_quantum_task) >= 10) {
+        mag_he_last_quantum_task = timer_read32();
+        quantum_task();
+    }
+#else
     quantum_task();
+#endif
 
 #if defined(SPLIT_WATCHDOG_ENABLE)
     split_watchdog_task();
@@ -819,7 +842,14 @@ void keyboard_task(void) {
     haptic_task();
 #endif
 
+#ifdef MAG_HE_LOW_LATENCY
+    if (timer_elapsed32(mag_he_last_led_task) >= 10) {
+        mag_he_last_led_task = timer_read32();
+        led_task();
+    }
+#else
     led_task();
+#endif
 
 #ifdef OS_DETECTION_ENABLE
     os_detection_task();

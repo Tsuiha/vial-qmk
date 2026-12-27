@@ -15,6 +15,9 @@
  */
 
 #include "keyboard.h"
+#ifdef MAG_HE_LOW_LATENCY
+#    include "timer.h"
+#endif
 
 void platform_setup(void);
 
@@ -45,6 +48,10 @@ int main(void) {
     protocol_post_init();
 
     /* Main loop */
+#ifdef MAG_HE_LOW_LATENCY
+    static uint32_t mag_he_last_raw_hid_task      = 0;
+    static uint32_t mag_he_last_housekeeping_task = 0;
+#endif
     while (true) {
         protocol_pre_task();
         protocol_keyboard_task();
@@ -52,7 +59,14 @@ int main(void) {
 
 #ifdef RAW_ENABLE
         void raw_hid_task(void);
+#    ifdef MAG_HE_LOW_LATENCY
+        if (timer_elapsed32(mag_he_last_raw_hid_task) >= 5) {
+            mag_he_last_raw_hid_task = timer_read32();
+            raw_hid_task();
+        }
+#    else
         raw_hid_task();
+#    endif
 #endif
 
 #ifdef CONSOLE_ENABLE
@@ -72,6 +86,13 @@ int main(void) {
         deferred_exec_task();
 #endif // DEFERRED_EXEC_ENABLE
 
+#ifdef MAG_HE_LOW_LATENCY
+        if (timer_elapsed32(mag_he_last_housekeeping_task) >= 10) {
+            mag_he_last_housekeeping_task = timer_read32();
+            housekeeping_task();
+        }
+#else
         housekeeping_task();
+#endif
     }
 }

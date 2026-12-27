@@ -22,4 +22,8 @@
 /* Scan-rate check */
 //#define DEBUG_MATRIX_SCAN_RATE
 
+
+/* Enable guarded core low-latency path */
+#define MAG_HE_LOW_LATENCY
+
 #endif
