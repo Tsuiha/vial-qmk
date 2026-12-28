@@ -12,6 +12,7 @@ EXTRAINCDIRS += $(TSUIHA_HE_ROOT)/common/include
 EXTRAINCDIRS += $(TSUIHA_HE_ROOT)/drivers/$(TSUIHA_HE_DRIVER)/include
 
 # Shared MCU-agnostic HE core
+SRC += matrix.c
 SRC += mag_cal.c
 SRC += mag_config.c
 SRC += mag_proc.c
@@ -20,7 +21,7 @@ SRC += mag_utils.c
 SRC += mag_keycodes.c
 
 # MCU / circuit-specific scan & analog driver
-SRC += matrix.c
+SRC += matrix_driver.c
 SRC += mag_analog.c
 
 LTO_ENABLE = yes
