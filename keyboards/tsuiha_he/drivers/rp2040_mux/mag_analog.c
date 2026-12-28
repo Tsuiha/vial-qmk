@@ -63,7 +63,7 @@ void set_mux_ch(uint8_t col) {
 			palClearLine(mux_select_pins[i]);
 		}
 	}
-	chThdSleepMicroseconds(MUX_SW_DELAY);
+	wait_us(MUX_SW_DELAY);
 }
 
 #endif

@@ -149,6 +149,10 @@ static inline uint16_t clamp(int16_t x, int16_t min, int16_t max) {
 }
 
 
+	// A2P_SQRT_START >= 4 guarantees adc_calc_lut[i] <= 65536, so
+	// uint16_t mag_gain * adc_element fits safely in uint32_t (max 4,294,901,760 < UINT32_MAX).
+_Static_assert(A2P_SQRT_START >= 4, "A2P_SQRT_START < 4 may overflow uint32_t in calc_position");
+
 int32_t calc_position(	const uint16_t adc_value,
 						const cal_key_param_t *param
 						)
@@ -164,8 +168,8 @@ int32_t calc_position(	const uint16_t adc_value,
 	
 		//calculate adc element
 	uint32_t adc_element = adc_calc_lut[index];
-		//calculate key position
-	uint32_t mag_position = ((uint64_t)mag_gain * adc_element ) >> 14;//要調整 Yは*2^17, Aは/2^3
+		//calculate key position (exact 32-bit math: avoids Cortex-M0+ soft 64-bit mul)
+	uint32_t mag_position = ((uint32_t)mag_gain * adc_element) >> 14;//Yは*2^17, Aは/2^3
 	int32_t key_position = mag_position - ref_point;
 	
 	return key_position;

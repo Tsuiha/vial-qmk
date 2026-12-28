@@ -160,12 +160,14 @@ uint8_t matrix_scan(void) {
 
     uint16_t offset_value = offset_update();
 
+#ifdef SOCD_PINS
     static uint8_t socd_mode_prev = 0xFF;
     uint8_t socd_mode_cur = get_socd_mode();
     if (socd_mode_prev != socd_mode_cur || ccl_is_enabled() != (socd_mode_cur != 0)) {
         socd_mode_prev = socd_mode_cur;
         update_socd(socd_mode_prev);
     }
+#endif
 
     mag_matrix_driver_scan(idx_valid, offset_value, &changed);
 
