@@ -1,0 +1,124 @@
+{
+  "customKeycodes": [
+    {
+      "name": "Sensitivity Stage Up",
+      "title": "Increase magnetic sensitivity offset stage",
+      "shortName": "Sens\nUp"
+    },
+    {
+      "name": "Sensitivity Stage Down",
+      "title": "Decrease magnetic sensitivity offset stage",
+      "shortName": "Sens\nDown"
+    },
+    {
+      "name": "Sensitivity Stage 0",
+      "title": "Set magnetic sensitivity offset stage to 0",
+      "shortName": "Sens\n0"
+    },
+    {
+      "name": "Sensitivity Stage 1",
+      "title": "Set magnetic sensitivity offset stage to 1",
+      "shortName": "Sens\n1"
+    },
+    {
+      "name": "Sensitivity Stage 2",
+      "title": "Set magnetic sensitivity offset stage to 2",
+      "shortName": "Sens\n2"
+    },
+    {
+      "name": "Sensitivity Stage 3",
+      "title": "Set magnetic sensitivity offset stage to 3",
+      "shortName": "Sens\n3"
+    },
+    {
+      "name": "Sensitivity Stage 4",
+      "title": "Set magnetic sensitivity offset stage to 4",
+      "shortName": "Sens\n4"
+    },
+    {
+      "name": "Cancel Enable",
+      "title": "Enable any key canceling",
+      "shortName": "Cancel\nOn"
+    },
+    {
+      "name": "Cancel Disable",
+      "title": "Disable any key canceling",
+      "shortName": "Cancel\nOff"
+    }
+  ],
+  "name": "keyboard_layout_f303",
+  "matrix": {
+    "rows": 2,
+    "cols": 15
+  },
+  "layouts": {
+    "labels": [],
+    "keymap": [
+      [
+        {
+          "x": 0.25
+        },
+        "0,4",
+        "0,14",
+        "0,13",
+        "0,12",
+        "0,10",
+        "0,7"
+      ],
+      [
+        {
+          "x": 0.25,
+          "w": 1.5
+        },
+        "0,5",
+        "1,14",
+        "0,11",
+        "0,8",
+        "0,9",
+        "0,6"
+      ],
+      [
+        {
+          "w": 1.75
+        },
+        "0,3",
+        "1,13",
+        "1,11",
+        "1,8",
+        "1,9",
+        "1,6",
+        "1,4"
+      ],
+      [
+        {
+          "w": 1.75
+        },
+        "0,2",
+        {
+          "x": 0.25
+        },
+        "0,0",
+        {
+          "x": 0.75
+        },
+        "1,12",
+        "1,10",
+        "1,7",
+        "1,5"
+      ],
+      [
+        {
+          "w": 1.25
+        },
+        "0,1",
+        {
+          "x": 2.75
+        },
+        "1,0",
+        "1,3",
+        "1,2",
+        "1,1"
+      ]
+    ]
+  }
+}

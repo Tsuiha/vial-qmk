@@ -1,0 +1,68 @@
+	{
+    "customKeycodes": [
+        {
+            "name": "Sensitivity Stage Up",
+            "title": "Increase magnetic sensitivity offset stage",
+            "shortName": "Sens\nUp"
+        },
+        {
+            "name": "Sensitivity Stage Down",
+            "title": "Decrease magnetic sensitivity offset stage",
+            "shortName": "Sens\nDown"
+        },
+        {
+            "name": "Sensitivity Stage 0",
+            "title": "Set magnetic sensitivity offset stage to 0",
+            "shortName": "Sens\n0"
+        },
+        {
+            "name": "Sensitivity Stage 1",
+            "title": "Set magnetic sensitivity offset stage to 1",
+            "shortName": "Sens\n1"
+        },
+        {
+            "name": "Sensitivity Stage 2",
+            "title": "Set magnetic sensitivity offset stage to 2",
+            "shortName": "Sens\n2"
+        },
+        {
+            "name": "Sensitivity Stage 3",
+            "title": "Set magnetic sensitivity offset stage to 3",
+            "shortName": "Sens\n3"
+        },
+        {
+            "name": "Sensitivity Stage 4",
+            "title": "Set magnetic sensitivity offset stage to 4",
+            "shortName": "Sens\n4"
+        },
+        {
+            "name": "Cancel Enable",
+            "title": "Enable any key canceling",
+            "shortName": "Cancel\nOn"
+        },
+        {
+            "name": "Cancel Disable",
+            "title": "Disable any key canceling",
+            "shortName": "Cancel\nOff"
+        }
+    ],
+    "matrix": {
+        "rows": 1,
+        "cols": 1
+    },
+    "layouts": {
+		"labels":[
+			"ANSI",
+			["bot",
+			"bot1",
+			"bot2",
+			"bot3"
+			]
+		],
+        "keymap":[
+  [
+    "0,0"
+  ]
+]
+    }
+}

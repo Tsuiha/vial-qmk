@@ -1,0 +1,30 @@
+{
+    "keyboard_name": "g0b1_mech_1key",
+    "manufacturer": "mag_kbd_evb",
+    "processor": "STM32G0B1",
+    "board": "GENERIC_STM32_G0B1XB",
+    "bootloader": "stm32-dfu",
+    "usb": {
+        "vid": "0xFEED",
+        "pid": "0x0002",
+        "device_version": "0.0.1",
+        "polling_interval": 1
+    },
+    "matrix_pins": {
+        "rows": ["A0"],
+        "cols": ["A1"]
+    },
+    "diode_direction": "COL2ROW",
+    "features": {
+        "mousekey": true,
+        "extrakey": true,
+        "nkro": true
+    },
+    "layouts": {
+        "LAYOUT": {
+            "layout": [
+                { "matrix": [0, 0], "x": 0, "y": 0 }
+            ]
+        }
+    }
+}
