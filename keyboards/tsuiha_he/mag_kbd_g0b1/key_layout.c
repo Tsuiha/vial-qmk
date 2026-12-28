@@ -1,6 +1,6 @@
 #include <stdint.h>
 #include "config.h"
-#include "src/include/key_layout.h"
+#include "key_layout.h"
 
 const layout_option_state_t key_layout_default_state = {
     .option_count = 2,
