@@ -22,7 +22,7 @@ static uint8_t last_idx; //last scan key index
 static uint8_t idx_valid_generation;
 static bool first_row_prepared;
 #if ROW_POWER_SETTLE_US > 0
-static rtcnt_t first_row_prepared_at;
+static systime_t first_row_prepared_at;
 #endif
 static key_states_t key_states[MATRIX_SIZE] = {0};
 
@@ -60,10 +60,10 @@ static inline void reset_all_keys(void){
 
 #if ROW_POWER_SETTLE_US > 0
 static inline void wait_first_row_settle_if_needed(void) {
-	rtcnt_t required = US2RTC(REALTIME_COUNTER_CLOCK, ROW_POWER_SETTLE_US);
-	rtcnt_t elapsed = chSysGetRealtimeCounterX() - first_row_prepared_at;
+	sysinterval_t required = TIME_US2I(ROW_POWER_SETTLE_US);
+	sysinterval_t elapsed = chTimeDiffX(first_row_prepared_at, chVTGetSystemTimeX());
 	if (elapsed < required) {
-		chThdSleepMicroseconds(RTC2US(REALTIME_COUNTER_CLOCK, required - elapsed));
+		chThdSleepMicroseconds(TIME_I2US(required - elapsed));
 	}
 }
 #endif
@@ -257,7 +257,7 @@ uint8_t matrix_scan(void) {
 
 	enable_row_without_wait(0);
 #if ROW_POWER_SETTLE_US > 0
-	first_row_prepared_at = chSysGetRealtimeCounterX();
+	first_row_prepared_at = chVTGetSystemTimeX();
 #endif
 	first_row_prepared = true;
 	
